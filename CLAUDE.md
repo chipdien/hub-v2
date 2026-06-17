@@ -32,6 +32,7 @@ GitNexus complements Speckit in this repo. Use Speckit for scoped work lifecycle
 - Put server state in TanStack Query, not Zustand.
 - Use Zustand only for UI or client-only state.
 - Keep the UI in a light ERP dashboard style with restrained green accents.
+- Treat `.claude/skills/dashboard/` as the visual-direction source for dashboard pages, layout shells, cards, tables, filters, and analytics-heavy UI.
 - Preserve role-aware navigation behavior.
 - Assume the backend API base is `http://localhost:5001/api` unless the task says otherwise.
 - Keep repo-local guidance authoritative even if generated GitNexus text suggests a more generic workflow.
@@ -43,6 +44,7 @@ When work is domain-specific, use the local repo skills in `.claude/skills/` aft
 - `hub-v2-feature-workflow`
 - `hub-v2-backend-api-change`
 - `hub-v2-legacy-migration`
+- `dashboard` for visual direction and dashboard UI design rules
 
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
