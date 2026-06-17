@@ -37,6 +37,11 @@ No change is complete until it has been verified. Every plan and implementation 
 - Use `/speckit-clarify` before planning if ambiguity remains.
 - Use `/speckit-plan` and `/speckit-tasks` before implementation for non-trivial work.
 - Use local `hub-v2` Claude skills only as domain adapters, not as replacements for Speckit.
+- Use GitNexus as the graph-backed analysis layer when the task needs symbol context, dependency awareness, or blast-radius checks.
+- Prefer GitNexus `impact` before editing shared or high-risk symbols such as route entrypoints, auth logic, controllers, and cross-module services.
+- Prefer GitNexus `detect_changes` before larger or higher-risk commits when the repo is indexed and the graph is current.
+- Re-run `npx -y gitnexus@latest analyze` before trusting stale GitNexus output after significant changes.
+- Preserve repo-specific guidance over generic generated tool guidance if they conflict.
 
 ## Governance
 
