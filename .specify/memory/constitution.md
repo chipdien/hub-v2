@@ -1,50 +1,45 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# hub-v2 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. V2 Boundary First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+`frontend-v2` is the default target for new work. Legacy `frontend` remains separate unless a task explicitly covers migration or compatibility work. Changes must preserve the isolation between old and new application boundaries.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Query-First Server State
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+All server state belongs in TanStack Query. Zustand is reserved for UI-only or client-only state. Plans and implementations must not move backend payload ownership into Zustand as a convenience shortcut.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Auth Separation Is Non-Negotiable
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+v2 authentication stays isolated from legacy authentication. Local storage keys remain `v2.token` and `v2.user`. Any change touching login, session restoration, logout, or role resolution must explicitly consider legacy collision risks.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Role-Aware ERP UX
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The UI follows a light ERP dashboard style with white cards, thin borders, soft shadows, and restrained green accents. Navigation must preserve role-based visibility and the default shell remains `Sider + Topbar` unless a feature spec approves a deviation.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Verification Before Completion
+
+No change is complete until it has been verified. Every plan and implementation must include a validation path appropriate to risk, including command output, focused tests, or targeted manual checks when automated tests are not the right tool.
+
+## Technical Constraints
+
+- Default frontend stack: React, Vite, Ant Design, Zustand, TanStack Query.
+- Default backend API base: `http://localhost:5001/api`.
+- Prefer feature-based structure in `frontend-v2/src/features/`.
+- Migrate legacy behavior module by module instead of broad rewrite passes.
+- External integrations such as Nocobase must be called out explicitly in plans when affected.
+
+## Workflow Rules
+
+- Speckit is the canonical workflow for new scoped work in this repo.
+- Use `/speckit-specify` for the what and why.
+- Use `/speckit-clarify` before planning if ambiguity remains.
+- Use `/speckit-plan` and `/speckit-tasks` before implementation for non-trivial work.
+- Use local `hub-v2` Claude skills only as domain adapters, not as replacements for Speckit.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution overrides ad hoc preferences during planning and implementation. Amendments require updating this file and related repo guidance in `CLAUDE.md` when the project rules change.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-06-17 | **Last Amended**: 2026-06-17
